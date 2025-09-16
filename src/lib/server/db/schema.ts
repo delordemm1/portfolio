@@ -164,6 +164,13 @@ export const feedbackSubmission = pgTable('feedback_submission', {
     createdAt: timestamp('created_at', { withTimezone: true, mode: 'date' }).notNull().defaultNow()
 });
 
+export const pageVisit = pgTable('page_visit', {
+	id: uuid('id').primaryKey().default(sql`gen_random_uuid()`),
+	ipAddress: text('ip_address').notNull(),
+	path: text('path').notNull(),
+	createdAt: timestamp('created_at', { withTimezone: true, mode: 'date' }).notNull().defaultNow()
+});
+
 // --- TYPES ---
 // Drizzle's inferred types for safe querying
 
@@ -179,6 +186,7 @@ export type Skill = typeof skill.$inferSelect;
 export type SocialLink = typeof socialLink.$inferSelect;
 export type ContactSubmission = typeof contactSubmission.$inferSelect;
 export type FeedbackSubmission = typeof feedbackSubmission.$inferSelect;
+export type PageVisit = typeof pageVisit.$inferSelect;
 export type SocialPlatform = typeof socialPlatforms[number];
 export type SkillCategory = typeof skillCategories[number];
 export type SkillLevel = typeof skillLevels[number];
